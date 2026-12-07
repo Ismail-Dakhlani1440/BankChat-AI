@@ -1,0 +1,21 @@
+# Python / uv
+__pycache__/
+*.py[cod]
+.venv/
+.ipynb_checkpoints/
+
+# Secrets
+.env
+
+# Claude Code worktrees
+.claude/
+
+# Raw data (ignored, per cahier des charges) - keep the folder
+data/raw/*
+!data/raw/.gitkeep
+
+# Heavy outputs (weights, checkpoints) - keep the folders
+outputs/checkpoints/*
+!outputs/checkpoints/.gitkeep
+outputs/merged_model/*
+!outputs/merged_model/.gitkeep
