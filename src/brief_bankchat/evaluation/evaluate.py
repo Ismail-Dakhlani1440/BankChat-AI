@@ -183,3 +183,40 @@ def evaluate_model(conversations, references, model, tokenizer):
     }
 
     return results
+
+
+def prepare_evaluation_data(dataset):
+    """
+    Separate input conversations from expected assistant responses.
+
+    Args:
+        dataset: Dataset containing conversation messages.
+
+    Returns:
+        Tuple containing conversations and references.
+    """
+
+    conversations = []
+    references = []
+
+    for example in dataset:
+        messages = example["messages"]
+
+        # Extract system and user messages
+        conversation = [
+            message
+            for message in messages
+            if message["role"] in ("system", "user")
+        ]
+
+        # Extract the expected assistant response
+        reference = next(
+            message["content"]
+            for message in messages
+            if message["role"] == "assistant"
+        )
+
+        conversations.append(conversation)
+        references.append(reference)
+
+    return conversations, references
