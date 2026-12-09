@@ -38,7 +38,7 @@ def train(ds, run, r=None, alpha=None, lr=None, max_samples=None):
         gradient_accumulation_steps=TRAIN["grad_accum_steps"],
         learning_rate=lr,
         lr_scheduler_type=TRAIN["lr_scheduler"],
-        warmup_ratio=TRAIN["warmup_ratio"],
+        warmup_steps=TRAIN["warmup_ratio"],   # float < 1 = fraction of total steps
         logging_steps=TRAIN["logging_steps"],
         eval_strategy="steps", eval_steps=TRAIN["eval_steps"],
         save_strategy="steps", save_steps=TRAIN["save_steps"],
@@ -54,9 +54,9 @@ def train(ds, run, r=None, alpha=None, lr=None, max_samples=None):
         train_dataset=tr, eval_dataset=val,
         processing_class=tok,
     )
+    
     trainer.train()
 
-    # loss curves
     h = trainer.state.log_history
     plt.plot([x["step"] for x in h if "loss" in x], [x["loss"] for x in h if "loss" in x], label="train")
     plt.plot([x["step"] for x in h if "eval_loss" in x], [x["eval_loss"] for x in h if "eval_loss" in x], label="validation")
