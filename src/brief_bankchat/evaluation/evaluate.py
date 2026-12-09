@@ -57,6 +57,28 @@ def generate(messages, model, tokenizer):
     return response.strip()
 
 
+def generate_predictions(conversations, model, tokenizer):
+    """
+    Generate predictions for multiple conversations.
+
+    Args:
+        conversations: List of input conversations.
+        model: Loaded language model.
+        tokenizer: Model tokenizer.
+
+    Returns:
+        List of generated responses.
+    """
+
+    predictions = []
+
+    for messages in conversations:
+        prediction = generate(messages, model, tokenizer)
+        predictions.append(prediction)
+
+    return predictions
+
+
 
 def calculate_non_empty_rate(predictions):
     """Calculate the percentage of non-empty predictions."""
@@ -144,10 +166,11 @@ def evaluate_model(conversations, references, model, tokenizer):
         )
 
     # Generate one prediction for each conversation
-    predictions = [
-        generate(messages, model, tokenizer)
-        for messages in conversations
-    ]
+    predictions = generate_predictions(
+        conversations,
+        model,
+        tokenizer,
+    )
 
     # Calculate evaluation metrics
     results = {
