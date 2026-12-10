@@ -53,8 +53,12 @@ outputs/checkpoints/*
 !outputs/checkpoints/.gitkeep
 outputs/merged_model/*
 !outputs/merged_model/.gitkeep
-# LoRA adapter: keep its config/tokenizer files, ignore the weights
-# (weights can exceed GitHub's 100 MB limit -> share via Hugging Face Hub)
+
+# Local text-to-speech experiments
+tts/
+
+
+
 outputs/adapters/**/*.safetensors
 outputs/adapters/**/*.bin
 outputs/adapters/**/*.pt
