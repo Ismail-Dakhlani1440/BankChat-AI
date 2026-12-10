@@ -62,6 +62,10 @@ tts/
 outputs/adapters/**/*.safetensors
 outputs/adapters/**/*.bin
 outputs/adapters/**/*.pt
+# outputs/logs/ stays tracked (loss curves, metrics, comparison tables)
+# ...except the vLLM runtime files written by scripts/serve_vllm.sh
+outputs/logs/vllm.log
+outputs/logs/vllm.pid
 
 # ---------- Model weights anywhere else ----------
 *.safetensors
