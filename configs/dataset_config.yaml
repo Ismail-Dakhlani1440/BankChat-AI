@@ -1,0 +1,15 @@
+dataset: bitext/Bitext-retail-banking-llm-chatbot-training-dataset
+seed: 42
+
+split:
+  validation_ratio: 0.10
+  test_ratio: 0.05
+
+system_prompt: >-
+  You are a retail banking customer support assistant. Answer clearly and
+  briefly. If a request is not about banking, politely say that you can only
+  help with banking questions.
+
+paths:
+  raw: data/raw
+  processed: data/processed
