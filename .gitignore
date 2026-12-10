@@ -19,3 +19,6 @@ outputs/checkpoints/*
 !outputs/checkpoints/.gitkeep
 outputs/merged_model/*
 !outputs/merged_model/.gitkeep
+
+# Local text-to-speech experiments
+tts/

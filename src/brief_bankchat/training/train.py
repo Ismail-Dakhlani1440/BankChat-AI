@@ -38,11 +38,12 @@ def train(ds, run, r=None, alpha=None, lr=None, max_samples=None):
         gradient_accumulation_steps=TRAIN["grad_accum_steps"],
         learning_rate=lr,
         lr_scheduler_type=TRAIN["lr_scheduler"],
-        warmup_steps=TRAIN["warmup_ratio"],   # float < 1 = fraction of total steps
+        warmup_steps=TRAIN["warmup_ratio"],
         logging_steps=TRAIN["logging_steps"],
         eval_strategy="steps", eval_steps=TRAIN["eval_steps"],
         save_strategy="steps", save_steps=TRAIN["save_steps"],
         load_best_model_at_end=True,
+        save_total_limit=2,                   
         max_length=TRAIN["max_length"],
         bf16=(QUANT["compute_dtype"] == "bfloat16"),
         fp16=(QUANT["compute_dtype"] == "float16"),

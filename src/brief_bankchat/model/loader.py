@@ -17,9 +17,7 @@ def get_bnb_config():
 def load_model():
     tok = AutoTokenizer.from_pretrained(MODEL)
     tok.pad_token = tok.pad_token or tok.eos_token
-    model = AutoModelForCausalLM.from_pretrained(
-        MODEL, quantization_config=get_bnb_config(), device_map="auto"
-    )
+    model = AutoModelForCausalLM.from_pretrained( MODEL, quantization_config=get_bnb_config(), device_map="auto")
     return model, tok
 
 
