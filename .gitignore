@@ -1,20 +1,54 @@
-# Python / uv
+# =====================================================================
+# BankChat AI - .gitignore
+# Rule of thumb: code, configs, small results  -> in Git
+#                model weights, raw data, envs -> NOT in Git
+# =====================================================================
+
+# ---------- Python ----------
 __pycache__/
 *.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---------- uv / virtual environments ----------
+# uv.lock and pyproject.toml MUST stay tracked (reproducibility)
 .venv/
+.venv-*/
+venv/
+
+# ---------- Jupyter ----------
 .ipynb_checkpoints/
 
-# Secrets
+# ---------- Secrets (HF token, API keys, SSH keys) ----------
 .env
+.env.*
+!.env.example
+*.pem
+*.key
+id_rsa*
+id_ed25519*
 
-# Claude Code worktrees
-.claude/
+# ---------- Caches (Hugging Face, Gradio, trackers) ----------
+.cache/
+hf_cache/
+.gradio/
+flagged/
+wandb/
+runs/
 
-# Raw data (ignored, per cahier des charges) - keep the folder
+# ---------- Data ----------
+# Raw data is re-downloadable from Hugging Face -> ignored (cahier des charges)
 data/raw/*
 !data/raw/.gitkeep
+# data/processed/ and data/eval/ (JSONL splits) stay tracked:
+# the frozen test.jsonl is needed to reproduce the evaluation.
 
-# Heavy outputs (weights, checkpoints) - keep the folders
+# ---------- Outputs ----------
+# Checkpoints and merged model: several GB -> never in Git
 outputs/checkpoints/*
 !outputs/checkpoints/.gitkeep
 outputs/merged_model/*
@@ -22,3 +56,31 @@ outputs/merged_model/*
 
 # Local text-to-speech experiments
 tts/
+
+
+
+outputs/adapters/**/*.safetensors
+outputs/adapters/**/*.bin
+outputs/adapters/**/*.pt
+
+# ---------- Model weights anywhere else ----------
+*.safetensors
+*.gguf
+*.pt
+*.pth
+*.ckpt
+
+# ---------- Postman ----------
+# Collections are a deliverable (tracked); environments may hold secrets
+*.postman_environment.json
+
+# ---------- Claude Code ----------
+.claude/
+
+# ---------- OS / IDE ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
