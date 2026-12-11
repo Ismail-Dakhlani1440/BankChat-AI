@@ -48,9 +48,7 @@ data/raw/*
 # the frozen test.jsonl is needed to reproduce the evaluation.
 
 # ---------- Outputs ----------
-# Checkpoints and merged model: several GB -> never in Git
-outputs/checkpoints/*
-!outputs/checkpoints/.gitkeep
+# Merged model: several GB -> never in Git
 outputs/merged_model/*
 !outputs/merged_model/.gitkeep
 
@@ -73,6 +71,10 @@ outputs/logs/vllm.pid
 *.pt
 *.pth
 *.ckpt
+# ...except the LoRA training checkpoints
+!outputs/checkpoints/**
+# r16 optimizer state: 115 MB, over GitHub's 100 MB limit
+outputs/checkpoints/qwen_r16/**/optimizer.pt
 
 # ---------- Postman ----------
 # Collections are a deliverable (tracked); environments may hold secrets
