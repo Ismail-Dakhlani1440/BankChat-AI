@@ -1,0 +1,45 @@
+model:
+  name: Qwen/Qwen2.5-3B-Instruct
+  short_name: qwen
+
+quantization:
+  load_in_4bit: true
+  quant_type: nf4
+  compute_dtype: bfloat16   # use float16 on GPUs without bf16 support (T4)
+  double_quant: true
+
+generation:
+  max_new_tokens: 200
+  do_sample: false
+
+lora:
+  r: 16
+  alpha: 32
+  dropout: 0.05
+  target_modules: [q_proj, k_proj, v_proj, o_proj, gate_proj, up_proj, down_proj]
+
+training:
+  epochs: 1
+  batch_size: 4
+  grad_accum_steps: 4
+  learning_rate: 2.0e-4
+  lr_scheduler: cosine
+  warmup_ratio: 0.03
+  logging_steps: 10
+  eval_steps: 50
+  save_steps: 50
+  max_length: 512
+  trial_samples: 200
+
+paths:
+  outputs: outputs
+  adapters: outputs/adapters
+  checkpoints: outputs/checkpoints
+  answers: outputs/answers
+
+eval_questions:
+  - How do I block my credit card?
+  - How can I open a savings account?
+  - What should I do if I forgot my online banking password?
+  - I want to dispute a payment I don't recognize.
+  - What is the capital of France?   # off-topic, to see how it reacts
